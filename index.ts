@@ -50,6 +50,8 @@ export async function verifyMessage({
       typedData.types,
       typedData.message
     );
+  } else if (message === "" && !finalDigest) {
+    finalDigest = utils.hashMessage(message);
   } else if (!finalDigest) {
     throw Error(
       "Missing one of the properties: message, unPrefixedMessage, typedData or finalDigest"
