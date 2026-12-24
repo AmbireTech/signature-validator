@@ -59,6 +59,9 @@ function verifyMessage(_a) {
                     else if (typedData) {
                         finalDigest = ethers_1.utils._TypedDataEncoder.hash(typedData.domain, typedData.types, typedData.message);
                     }
+                    else if (message === "" && !finalDigest) {
+                        finalDigest = ethers_1.utils.hashMessage(message);
+                    }
                     else if (!finalDigest) {
                         throw Error("Missing one of the properties: message, unPrefixedMessage, typedData or finalDigest");
                     }

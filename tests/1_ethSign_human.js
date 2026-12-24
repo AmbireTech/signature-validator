@@ -29,3 +29,25 @@ test('eth_sign (as human message) verification', async function (t) {
     expectedValid: false,
   })
 })
+
+test('eth_sign (empty message) verification', async function (t) {
+  const signer = ethers.Wallet.fromMnemonic(MNEMONIC)
+  const notSigner = ethers.Wallet.createRandom()
+  const signature = await signer.signMessage('')
+  await verifySignature({
+    t,
+    signer: signer.address,
+    providers: [defaultProvider, defaultPublicClient],
+    message: '',
+    signature,
+    expectedValid: true,
+  })
+  await verifySignature({
+    t,
+    signer: notSigner.address,
+    providers: [defaultProvider, defaultPublicClient],
+    message: '',
+    signature,
+    expectedValid: false,
+  })
+})
